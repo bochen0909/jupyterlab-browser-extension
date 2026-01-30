@@ -1,0 +1,86 @@
+{
+  "name": "jupyterlab-browser-extension",
+  "version": "0.1.0",
+  "description": "A JupyterLab extension for browsing web content",
+  "keywords": [
+    "jupyter",
+    "jupyterlab",
+    "jupyterlab-extension",
+    "browser"
+  ],
+  "homepage": "https://github.com/yourusername/jupyterlab-browser-extension",
+  "bugs": {
+    "url": "https://github.com/yourusername/jupyterlab-browser-extension/issues"
+  },
+  "license": "BSD-3-Clause",
+  "author": {
+    "name": "Your Name",
+    "email": "your.email@example.com"
+  },
+  "files": [
+    "lib/**/*.{d.ts,js,d.ts.map,js.map}",
+    "style/**/*.css",
+    "dist/*.js"
+  ],
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "jupyterlab": {
+    "extensionVersion": "4.6.3"
+  },
+  "scripts": {
+    "build": "jlpm run build:lib && jlpm run build:labextension",
+    "build:lib": "tsc -b",
+    "build:labextension": "jlpm run build:lib && jlpm run lab:build",
+    "build:prod": "jlpm run build:lib:prod && jlpm run build:labextension:prod",
+    "build:lib:prod": "tsc -b --prod",
+    "build:labextension:prod": "jlpm run build:lib:prod && cross-env NODE_ENV=production jlpm run lab:build",
+    "clean": "jlpm run clean:lib && jlpm run clean:labextension",
+    "clean:lib": "rimraf lib",
+    "clean:labextension": "rimraf jupyterlab_browser_extension",
+    "lint": "jlpm run lint:check",
+    "lint:check": "eslint src --ext .ts,.tsx",
+    "lint:fix": "eslint src --ext .ts,.tsx --fix",
+    "lint:staged": "eslint --ext .ts,.tsx",
+    "prettier": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+    "prettier:check": "prettier --check \"src/**/*.{ts,tsx,css}\"",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
+    "install:extension": "jlpm run build:labextension",
+    "watch": "run-p watch:src watch:labextension",
+    "watch:src": "tsc -b --watch",
+    "watch:labextension": "jlpm run watch:src & jlpm run lab:build",
+    "lab:build": "jupyter labextension build ."
+  },
+  "dependencies": {
+    "@jupyterlab/apputils": "^4.6.3",
+    "@jupyterlab/coreutils": "^6.5.3",
+    "@jupyterlab/notebook": "^4.5.3",
+    "@jupyterlab/services": "^6.6.2",
+    "@jupyterlab/ui-components": "^4.5.3",
+    "@lumino/widgets": "^2.5.0"
+  },
+  "devDependencies": {
+    "@jupyterlab/builder": "^4.5.3",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^18.15.11",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "cross-env": "^7.0.3",
+    "eslint": "^8.44.0",
+    "eslint-config-prettier": "^8.8.0",
+    "eslint-plugin-prettier": "^5.0.0",
+    "jest": "^29.6.1",
+    "jest-environment-jsdom": "^29.6.1",
+    "npm-run-all": "^4.1.5",
+    "prettier": "^3.0.0",
+    "rimraf": "^5.0.1",
+    "ts-jest": "^29.1.1",
+    "ts-node": "^10.9.1",
+    "typescript": "~5.0.4"
+  },
+  "sideEffects": [
+    "*.css"
+  ]
+}

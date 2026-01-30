@@ -1,0 +1,15 @@
+# Release Workflow
+
+This workflow manages the release process for the JupyterLab Browser Extension.
+
+## Workflow Trigger
+
+This workflow runs on tag pushes matching the pattern v*.*.*
+
+## Job: Release
+
+1. Checkout code
+2. Setup Node.js environment
+3. Build production version
+4. Create GitHub release
+5. Upload build artifacts
