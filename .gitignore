@@ -6,11 +6,23 @@ package-lock.json
 # Build output
 lib/
 dist/
+static/
 jupyterlab_browser_extension/
 *.tgz
 
 # TypeScript
 *.tsbuildinfo
+*.d.ts
+*.d.ts.map
+*.js
+*.js.map
+!jest.config.js
+!jest.setup.mjs
+!jupyterlab.config.js
+
+# Yarn/NPM
+.yarn/
+.yarnrc.yml
 
 # Testing
 coverage/
@@ -58,3 +70,4 @@ yarn-error.log
 # Old files
 *.old
 *.bak
+

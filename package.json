@@ -25,7 +25,7 @@
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "jupyterlab": {
-    "extensionVersion": "4.6.3"
+    "extension": true
   },
   "scripts": {
     "build": "jlpm run build:lib && jlpm run build:labextension",
@@ -54,11 +54,11 @@
     "lab:build": "jupyter labextension build ."
   },
   "dependencies": {
-    "@jupyterlab/apputils": "^4.6.3",
-    "@jupyterlab/coreutils": "^6.5.3",
-    "@jupyterlab/notebook": "^4.5.3",
-    "@jupyterlab/services": "^6.6.2",
-    "@jupyterlab/ui-components": "^4.5.3",
+    "@jupyterlab/apputils": "^4.4.10",
+    "@jupyterlab/coreutils": "^6.4.10",
+    "@jupyterlab/notebook": "^4.4.10",
+    "@jupyterlab/services": "^7.4.10",
+    "@jupyterlab/ui-components": "^4.4.10",
     "@lumino/widgets": "^2.5.0"
   },
   "devDependencies": {
