@@ -17,7 +17,7 @@ A custom JupyterLab extension that provides a built-in web browser interface for
 
 - Python 3.7+
 - Node.js 16+
-- JupyterLab 4.0+
+- JupyterLab 4.4+
 
 ### Installation Steps
 
@@ -40,119 +40,130 @@ jlpm install
 jlpm run build
 ```
 
-4. **Install the extension**
+This will:
+
+- Compile TypeScript code to JavaScript
+- Build the prebuilt extension bundle in the `static/` directory
+
+4. **Create a symlink for persistence (recommended for SageMaker Studio)**
+
+For development or environments where the system resets, create a symlink to your home directory:
 
 ```bash
-jupyter labextension install .
+mkdir -p ~/.jupyter/labextensions
+ln -sf $(pwd) ~/.jupyter/labextensions/jupyterlab-browser-extension
 ```
+
+This ensures the extension is loaded from your home directory, which persists across system restarts.
+
+5. **Restart JupyterLab**
+
+Restart JupyterLab for the extension to load:
+
+```bash
+# If running locally, stop the current instance (Ctrl+C) and restart
+jupyter lab
+```
+
+For SageMaker Studio, do a hard refresh in the browser: `Ctrl+Shift+R` (or `Cmd+Shift+R` on Mac)
+
+### Verify Installation
+
+Check that the extension is properly installed:
+
+```bash
+jupyter labextension list
+```
+
+You should see `jupyterlab-browser-extension v0.1.0` in the output, marked as enabled and OK.
 
 ### Development Installation
 
-For development, you can run:
+For active development where you're modifying the code:
 
 ```bash
 jlpm run watch
 ```
 
-This will compile the TypeScript code and build the extension automatically.
+This will automatically recompile TypeScript and rebuild the extension when you make changes. After each rebuild, refresh JupyterLab (`Ctrl+Shift+R`).
+
+Alternatively, for manual rebuilds:
+
+```bash
+jlpm run build
+```
+
+Then refresh JupyterLab in your browser.
+
+### Troubleshooting Installation
+
+**Extension not showing in JupyterLab:**
+
+1. Ensure you ran `jlpm run build` - this creates the `static/` directory
+2. Ensure you restarted JupyterLab completely
+3. Check browser console (`F12`) for any error messages
+4. Verify with: `jupyter labextension list`
+
+**Dependency version mismatch:**
+If you see compatibility errors, ensure your JupyterLab version matches the dependencies in `package.json`. Check your JupyterLab version:
+
+```bash
+jupyter lab --version
+```
+
+The extension is currently compatible with JupyterLab 4.4.10. Update the versions in `package.json` if needed and run `jlpm install && jlpm run build` again.
 
 ## Usage
 
 ### Opening the Browser Panel
 
-- **Menu**: Open the `Help` menu → `Launch Browser Extension` (if configured)
-- **Command Palette**: Press `Ctrl+Shift+P` (or `Cmd+Shift+P` on Mac) and type "Browser"
-- **Shortcut**: Press `Ctrl+Shift+B`
+The browser panel should automatically appear in JupyterLab's main area after installation and restart.
 
-### Basic Navigation
+You can also access the browser functions via:
 
-1. **Navigate to a URL**: Enter a URL in the URL bar and press `Enter`
-   - Supports HTTP and HTTPS protocols
-   - Examples: `https://www.example.com` or `http://localhost:8000`
-
-2. **Use Navigation Controls**:
-   - **Back Button**: Go back to the previous page
-   - **Forward Button**: Go forward to the next page
-   - **Refresh Button**: Reload the current page
-   - **Home Button**: Go to the default home page
+- **Command Palette**: Press `Ctrl+Shift+C` (or `Cmd+Shift+C` on Mac) and search for "Browser"
+- **JavaScript Console**: `window.jupyterlabBrowserPanel` (when Developer Tools are open)
 
 ### Tab Management
 
-- **New Tab**: Press `Ctrl+T` or click the "+" button
-- **Close Tab**: Click the "X" button on the tab or press `Ctrl+W`
+- **New Tab**: Press `Ctrl+T` or click the "+ New Tab" button
+- **Close Tab**: Press `Ctrl+W` or click the "×" button on the tab
 - **Switch Tabs**: Click on the tab you want to view
-- **Close All Tabs**: Click "Close All" button to close all tabs
+- **Close All Tabs**: Click the "×" button in the tab manager header
 
-## Keyboard Shortcuts
+### Current Keyboard Shortcuts
 
-### Browser Controls
+These shortcuts work when a notebook is active:
 
-| Shortcut | Action |
-|----------|--------|
-| `Ctrl+L` | Focus URL bar |
-| `Ctrl+T` | Open new tab |
-| `Ctrl+W` | Close current tab |
-| `Ctrl+Shift+T` | Reopen closed tab |
-| `Ctrl+R` | Reload current page |
-| `F5` | Reload current page |
-| `Backspace` | Go back in history |
-| `Alt+Left Arrow` | Go back in history |
-| `Ctrl+Shift+R` | Hard reload (clear cache) |
+| Shortcut | Action              |
+| -------- | ------------------- |
+| `Ctrl+T` | New Browser Tab     |
+| `Ctrl+W` | Close Browser Tab   |
+| `Ctrl+R` | Reload Current Page |
 
-### Tab Management
+### Navigating the Web
 
-| Shortcut | Action |
-|----------|--------|
-| `Ctrl+Tab` | Switch to next tab |
-| `Ctrl+Shift+Tab` | Switch to previous tab |
-| `Ctrl+1` | Switch to tab 1 |
-| `Ctrl+2` | Switch to tab 2 |
-| `Ctrl+3` | Switch to tab 3 |
-| `Ctrl+4` | Switch to tab 4 |
-| `Ctrl+5` | Switch to tab 5 |
+1. **Enter URL**: Type a URL in the URL bar at the top of the browser panel
+2. **Navigate**: Press `Enter` to navigate to the URL
+3. **Reload**: Use the `Ctrl+R` shortcut or click reload command
+4. **View URLs**: Use the Command Palette to execute browser commands
 
-### URL Navigation
-
-| Shortcut | Action |
-|----------|--------|
-| `Enter` | Navigate to current URL in bar |
-| `Ctrl+U` | View URL in new tab |
+**Note**: The extension uses iframes for displaying web content, so some websites with X-Frame-Options restrictions may not load.
 
 ## Configuration
 
-### JupyterLab Settings
+This extension has minimal configuration requirements. It works out of the box once installed.
 
-To customize the extension, you can add settings to your JupyterLab configuration file:
+### Future Configuration Options
 
-**Linux/Mac**: `~/.jupyter/jupyter_lab_config.py`
+Future versions may include configuration for:
 
-**Windows**: `%APPDATA%\jupyter\jupyter_lab_config.py`
+- Default home page
+- Maximum number of tabs
+- Browser history persistence
+- Tab session recovery
 
-Add the following configuration:
-
-```python
-# JupyterLab Browser Extension Configuration
-from jupyterlab_browser_extension.browser_panel import BrowserPanel
-
-# Configure browser settings
-jupyterlab_browser_extension = {
-    'default_home_page': 'https://example.com',
-    'max_tabs': 10,
-    'enable_history': True,
-    'enable_bookmarks': False
-}
-
-# Enable the extension
-c.JupyterLab.browser_extension = BrowserPanel
-```
-
-### Extension Settings
-
-You can also customize settings through JupyterLab's settings UI:
-
-1. Open the Command Palette (`Ctrl+Shift+P`)
-2. Search for "Browser Extension Settings"
-3. Configure your preferences
+For now, the extension uses sensible defaults and stores data in browser local storage.
 
 ## Development
 
@@ -224,25 +235,36 @@ jlpm run prettier:check
 ### Extension Not Loading
 
 1. Ensure you've built the extension: `jlpm run build`
-2. Check JupyterLab's console for error messages
-3. Try reinstalling the extension: `jupyter labextension install . --force`
+2. Ensure you've restarted JupyterLab completely (or done a hard refresh in SageMaker Studio: `Ctrl+Shift+R`)
+3. Check browser console for error messages: Press `F12` and look at the Console tab
+4. Verify installation: `jupyter labextension list` should show `jupyterlab-browser-extension v0.1.0` as enabled
 
-### Content Not Loading
+### Extension Disappears After System Restart (SageMaker Studio)
 
-1. Check if the URL supports iframe embedding
-2. Look for "X-Frame-Options" header restrictions
-3. Try a different URL to test
-4. Check the browser console in JupyterLab
+This happens if you didn't create the symlink. Follow step 4 in the installation guide:
 
-### Performance Issues
+```bash
+mkdir -p ~/.jupyter/labextensions
+ln -sf $(pwd) ~/.jupyter/labextensions/jupyterlab-browser-extension
+```
 
-1. Close unused tabs to free memory
-2. Disable history persistence if not needed
-3. Check for memory leaks in the browser console
+### Content Not Loading in Browser
+
+1. Check if the URL supports iframe embedding (some sites block this with X-Frame-Options headers)
+2. Try a different URL to test
+3. Check the browser console for CORS or security errors
+4. Some localhost URLs may require specific configuration
+
+### Commands Not Working
+
+- The keyboard shortcuts only work when a notebook is active
+- Use the Command Palette (`Ctrl+Shift+C`) to execute commands manually
+- If commands don't appear, verify the extension loaded: check `window.jupyterlabBrowserPanel` in browser console
 
 ## Browser Compatibility
 
 The extension supports:
+
 - Chrome/Chromium-based browsers (recommended)
 - Firefox (limited features)
 - Safari (with iframe restrictions)
